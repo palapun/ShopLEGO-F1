@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>เพิ่มสินค้า - LEGO F1 Shop</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 4px solid #ffcc00;
+      padding-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #ffcc00;
+      text-shadow: 1px 1px 4px #000;
+      margin: 0;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #ffcc00;
+    }
+
+    input[type="text"], input[type="number"] {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.2);
+      color: #000;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="number"]::placeholder {
+      color: #666;
+    }
+
+    .btn-submit {
+      background-color: #ffcc00;
+      color: #000;
+      font-weight: 700;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 15px rgba(255, 204, 0, 0.8);
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #ffaa00;
+    }
+
+    .btn-back {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .btn-back a {
+      color: #ffcc00;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .btn-back a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>เพิ่มสินค้าใหม่</h1>
+  </header>
+
+  <form action="/admin/add-product" method="POST">
+    <label for="productId">รหัสสินค้า</label>
+    <input type="text" id="productId" name="productId" placeholder="กรอกรหัสสินค้า เช่น F1-001" required />
+
+    <label for="title">ชื่อสินค้า</label>
+    <input type="text" id="title" name="title" placeholder="กรอกชื่อสินค้า เช่น LEGO Ferrari SF-24" required />
+
+    <label for="price">ราคาสินค้า (บาท)</label>
+    <input type="number" id="price" name="price" placeholder="กรอกราคาสินค้า เช่น 950" min="0" step="1" required />
+
+    <button type="submit" class="btn-submit">เพิ่มสินค้า</button>
+  </form>
+
+  <div class="btn-back">
+    <a href="shop.html">← กลับไปหน้าร้านค้า</a>
+  </div>
+</body>
+</html>
